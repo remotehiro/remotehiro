@@ -7,8 +7,8 @@
     (pkgs.fetchgit {
       url = "https://forgejo.quoll-owl.ts.net/remotehiro/data-migrations";
       # sha256 = pkgs.lib.fakeSha256;
-      sha256 = "sha256-MnxjdlT3lo1Iia+ZhINTSUnzpGWi/xc2hW5c4pthpH4=";
-      rev = "0435508db2886c25d7cfdb6e7727e1ab70e9f6f4";
+      sha256 = "sha256-XNoic5VHcuIHf/6GXnzSgHaI9OTN5ZFwwvObBnPrY6A=";
+      rev = "5bf9c82e0b1d0538f140b0418c7ddb8ba5f49d51";
       name = "data-migrations";
     })
   ];
