@@ -33,7 +33,7 @@ serde_html_form.workspace = true
 tracing.workspace = true
 
 rss.workspace = true
-time = { workspace = true, features = ["macros"] }
+time = { workspace = true }
 slug.workspace = true
 
 resvg.workspace = true
