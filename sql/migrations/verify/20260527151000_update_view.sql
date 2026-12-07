@@ -1,6 +1,6 @@
 -- Verify remotehiro:20260527151000_update_view on sqlite
 
-BEGIN;
+BEGIN DEFERRED;
 
 SELECT
   description_html,

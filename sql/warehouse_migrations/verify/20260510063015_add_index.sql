@@ -1,6 +1,6 @@
 -- Verify remotehiro-warehouse:20260510063015_add_index on sqlite
 
-BEGIN;
+BEGIN DEFERRED;
 
 SELECT 1
 FROM sqlite_master

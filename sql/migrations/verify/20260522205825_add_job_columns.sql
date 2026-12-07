@@ -1,6 +1,6 @@
 -- Verify remotehiro:20260522205825_add_job_columns on sqlite
 
-BEGIN;
+BEGIN DEFERRED;
 
 SELECT
   source,

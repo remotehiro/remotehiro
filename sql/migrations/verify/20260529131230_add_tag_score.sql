@@ -1,6 +1,6 @@
 -- Verify remotehiro:20260529131230_add_tag_score on sqlite
 
-BEGIN;
+BEGIN DEFERRED;
 
 -- XXX Add verifications here.
 

@@ -1,6 +1,6 @@
 -- Verify remotehiro-warehouse:20260531135509_add_more_currencies on sqlite
 
-BEGIN;
+BEGIN DEFERRED;
 
 SELECT
   min_salary_pln, max_salary_pln,

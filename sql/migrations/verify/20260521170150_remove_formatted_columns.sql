@@ -1,6 +1,6 @@
 -- Verify remotehiro:20260521170150_remove_formatted_columns on sqlite
 
-BEGIN;
+BEGIN DEFERRED;
 
 -- XXX Add verifications here.
 
