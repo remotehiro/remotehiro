@@ -2,14 +2,11 @@ use std::sync::Arc;
 
 use crate::HandlerEnv;
 use axum::{
-    extract::State,
+    extract::{Query, State},
     http::{HeaderMap, StatusCode},
     response::IntoResponse,
 };
-use axum_extra::{
-    TypedHeader,
-    extract::{CookieJar, Query, cookie::Cookie},
-};
+use axum_extra::extract::{CookieJar, cookie::Cookie};
 use libhtmx::HxRequest;
 
 #[derive(Debug)]
@@ -59,7 +56,7 @@ impl IntoResponse for IndexError {
 pub(crate) async fn run(
     State(env): State<Arc<HandlerEnv>>,
     Query(filters): Query<model::job::IndexFilters>,
-    TypedHeader(hx_request): TypedHeader<HxRequest>,
+    HxRequest(hx_request): HxRequest,
     mut jar: CookieJar,
 ) -> Result<(CookieJar, HeaderMap, String), IndexError> {
     tracing::info!("Handling request...");

@@ -46,11 +46,12 @@ deadpool-sqlite = { version = "0.15", default-features = false }
 axum = { git = "https://github.com/tokio-rs/axum", rev = "6ab6f99aac9428f1acc0e21871e86f12a1e5384e", features = [
   "http1",
   "json",
+  "query",
   "tokio",
 ], default-features = false }
+axum-core = { git = "https://github.com/tokio-rs/axum", rev = "6ab6f99aac9428f1acc0e21871e86f12a1e5384e", default-features = false }
 axum-extra = { version = "0.12", features = [
   "cookie",
-  "query",
   "typed-header",
 ], default-features = false }
 http = { version = "1.3", default-features = false }

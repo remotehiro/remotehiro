@@ -1,5 +1,8 @@
-static HX_REQUEST: http::HeaderName = http::HeaderName::from_static("hx-request");
-static HX_PRELOADED: http::HeaderName = http::HeaderName::from_static("hx-preloaded");
+use axum_core::extract::FromRequestParts;
+
+static HX_REQUEST_HEADER_NAME: http::HeaderName = http::HeaderName::from_static("hx-request");
+static HX_PRELOADED_HEADER_NAME: http::HeaderName = http::HeaderName::from_static("hx-preloaded");
+static HEADER_BOOL_DEFAULT_VALUE: http::HeaderValue = http::HeaderValue::from_static("false");
 
 #[derive(Clone, Copy, Debug)]
 pub struct HxRequest(pub bool);
@@ -7,46 +10,32 @@ pub struct HxRequest(pub bool);
 #[derive(Clone, Copy, Debug)]
 pub struct HxPreloaded(pub bool);
 
-impl headers::Header for HxRequest {
-    fn name() -> &'static http::HeaderName {
-        &HX_REQUEST
-    }
+impl<S: Send + Sync> FromRequestParts<S> for HxRequest {
+    type Rejection = !;
 
-    fn decode<'i, I>(values: &mut I) -> Result<Self, headers::Error>
-    where
-        Self: Sized,
-        I: Iterator<Item = &'i http::HeaderValue>,
-    {
-        let default_value = http::HeaderValue::from_static("false");
-        let value = values.next().unwrap_or(&default_value);
-        Ok(HxRequest(value == "true"))
-    }
-
-    fn encode<E: Extend<http::HeaderValue>>(&self, values: &mut E) {
-        let s = if self.0 { "true" } else { "false" };
-        let value = http::HeaderValue::from_static(s);
-        values.extend(std::iter::once(value));
+    fn from_request_parts(
+        parts: &mut http::request::Parts,
+        _state: &S,
+    ) -> impl Future<Output = Result<Self, Self::Rejection>> + Send {
+        let value = parts
+            .headers
+            .get(&HX_REQUEST_HEADER_NAME)
+            .unwrap_or(&HEADER_BOOL_DEFAULT_VALUE);
+        std::future::ready(Ok(Self(value == "true")))
     }
 }
 
-impl headers::Header for HxPreloaded {
-    fn name() -> &'static http::HeaderName {
-        &HX_PRELOADED
-    }
+impl<S: Send + Sync> FromRequestParts<S> for HxPreloaded {
+    type Rejection = !;
 
-    fn decode<'i, I>(values: &mut I) -> Result<Self, headers::Error>
-    where
-        Self: Sized,
-        I: Iterator<Item = &'i http::HeaderValue>,
-    {
-        let default_value = http::HeaderValue::from_static("false");
-        let value = values.next().unwrap_or(&default_value);
-        Ok(HxPreloaded(value == "true"))
-    }
-
-    fn encode<E: Extend<http::HeaderValue>>(&self, values: &mut E) {
-        let s = if self.0 { "true" } else { "false" };
-        let value = http::HeaderValue::from_static(s);
-        values.extend(std::iter::once(value));
+    fn from_request_parts(
+        parts: &mut http::request::Parts,
+        _state: &S,
+    ) -> impl Future<Output = Result<Self, Self::Rejection>> + Send {
+        let value = parts
+            .headers
+            .get(&HX_PRELOADED_HEADER_NAME)
+            .unwrap_or(&HEADER_BOOL_DEFAULT_VALUE);
+        std::future::ready(Ok(Self(value == "true")))
     }
 }

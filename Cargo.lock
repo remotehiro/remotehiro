@@ -78,6 +78,7 @@ source = "git+https://github.com/tokio-rs/axum?rev=6ab6f99aac9428f1acc0e21871e86
 dependencies = [
  "axum-core",
  "bytes",
+ "form_urlencoded",
  "futures-core",
  "futures-util",
  "http",
@@ -92,6 +93,7 @@ dependencies = [
  "percent-encoding",
  "pin-project-lite",
  "serde_core",
+ "serde_html_form",
  "serde_json",
  "serde_path_to_error",
  "sync_wrapper",
@@ -127,7 +129,6 @@ dependencies = [
  "axum-core",
  "bytes",
  "cookie",
- "form_urlencoded",
  "futures-core",
  "futures-util",
  "headers",
@@ -136,9 +137,6 @@ dependencies = [
  "http-body-util",
  "mime",
  "pin-project-lite",
- "serde_core",
- "serde_html_form 0.2.8",
- "serde_path_to_error",
  "tower-layer",
  "tower-service",
 ]
@@ -851,7 +849,7 @@ dependencies = [
  "resvg",
  "rss",
  "rusqlite",
- "serde_html_form 0.4.1",
+ "serde_html_form",
  "serde_json",
  "slug",
  "su_sqlite",
@@ -898,7 +896,7 @@ checksum = "68ab91017fe16c622486840e4c83c9a37afeff978bd239b5293d61ece587de66"
 name = "libhtmx"
 version = "0.0.1-alpha"
 dependencies = [
- "headers",
+ "axum-core",
  "http",
 ]
 
@@ -1226,12 +1224,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b39cdef0fa800fc44525c84ccb54a029961a8215f9619753635a9c0d2538d46d"
 
 [[package]]
-name = "ryu"
-version = "1.0.23"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9774ba4a74de5f7b1c1451ed6cd5285a32eddb5cccb8cc655a4e50009e06477f"
-
-[[package]]
 name = "serde"
 version = "1.0.229"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1263,24 +1255,12 @@ dependencies = [
 
 [[package]]
 name = "serde_html_form"
-version = "0.2.8"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b2f2d7ff8a2140333718bb329f5c40fc5f0865b84c426183ce14c97d2ab8154f"
-dependencies = [
- "form_urlencoded",
- "indexmap",
- "itoa",
- "ryu",
- "serde_core",
-]
-
-[[package]]
-name = "serde_html_form"
 version = "0.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8f0346d7a342ab90f405cfc08f25d15075f944f42fcabbc5eac923829fa6d228"
 dependencies = [
  "form_urlencoded",
+ "indexmap",
  "itoa",
  "serde_core",
  "zmij",

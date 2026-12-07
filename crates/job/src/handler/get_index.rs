@@ -2,14 +2,11 @@ use std::sync::Arc;
 
 use crate::HandlerEnv;
 use axum::{
-    extract::State,
+    extract::{Query, State},
     http::StatusCode,
     response::{Html, IntoResponse},
 };
-use axum_extra::{
-    TypedHeader,
-    extract::{CookieJar, Query, cookie::Cookie},
-};
+use axum_extra::extract::{CookieJar, cookie::Cookie};
 use libhtmx::HxRequest;
 
 #[derive(Debug)]
@@ -51,7 +48,7 @@ impl IntoResponse for IndexError {
 pub(crate) async fn run(
     State(env): State<Arc<HandlerEnv>>,
     Query(filters): Query<model::job::IndexFilters>,
-    TypedHeader(hx_request): TypedHeader<HxRequest>,
+    HxRequest(hx_request): HxRequest,
     mut jar: CookieJar,
 ) -> Result<(CookieJar, Html<String>), IndexError> {
     let total = std::time::Instant::now();
@@ -59,7 +56,7 @@ pub(crate) async fn run(
     let query_str = serde_html_form::to_string(filters.clone()).unwrap_or(String::new());
     jar = jar.add(Cookie::new("query", query_str));
 
-    let html = if hx_request.0 {
+    let html = if hx_request {
         let t = std::time::Instant::now();
         let jobs = crate::service::list_jobs(
             &env.database,
