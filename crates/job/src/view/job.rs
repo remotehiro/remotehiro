@@ -24,7 +24,7 @@ pub(crate) fn entry(job: &Job) -> Markup {
 
                 @if let Some(bumped_at) = job.bumped_at {
                     span class="job__position-bumped" title={ "Bumped " (bumped_at.format(OFFSET_DATE_TIME_FORMAT).unwrap_or_default()) } {
-                        "🎈"
+                        " 🎈"
                     }
                 }
             }
