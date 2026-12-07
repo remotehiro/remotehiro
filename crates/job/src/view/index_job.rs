@@ -52,19 +52,7 @@ impl Render for IndexJobPage<'_> {
             meta name="twitter:image" content="https://www.remotehiro.com/assets/images/thumbnail.jpg";
 
             script type="application/ld+json" {
-                (PreEscaped(r#"
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "RemoteHiro",
-    "url": "https://www.remotehiro.com/",
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": "https://www.remotehiro.com/?query={search_term_string}",
-      "query-input": "required name=search_term_string"
-    }
-  }
-  "#))
+                (PreEscaped(r#"{"@context":"https://schema.org","@type":"WebSite","name":"RemoteHiro","url":"https://www.remotehiro.com/","potentialAction":{"@type":"SearchAction","target":"https://www.remotehiro.com/?query={search_term_string}","query-input":"required name=search_term_string"}}"#))
             }
         };
 

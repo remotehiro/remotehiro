@@ -64,10 +64,11 @@ pub(crate) fn job_thumbnail(job: &Job) -> Markup {
                 text x="30" y="16" font-family="Inter, sans-serif" font-size="24" font-weight="500" fill="#374151" {
                     @if let Some(location_salary) = job.location_salaries.first() {
                         @if let Some(min_salary) = min_salary(location_salary) {
-                            (format_salary(&location_salary.currency_symbol, min_salary))
+                            (location_salary.currency_symbol)
+                            (format_salary(min_salary))
                         }
                         @if let Some(max_salary) = max_salary(location_salary) {
-                            " - " (format_salary(&location_salary.currency_symbol, max_salary))
+                            " - " (format_salary(max_salary))
                         }
                         " / year"
                     }

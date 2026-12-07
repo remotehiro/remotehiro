@@ -13,7 +13,6 @@ model.workspace = true
 
 maud.workspace = true
 pulldown-cmark.workspace = true
-ammonia.workspace = true
 time.workspace = true
 
 tracing.workspace = true

@@ -1,8 +1,10 @@
-use std::{net::SocketAddr, path::PathBuf, sync::Arc};
+use std::{net::SocketAddr, path::PathBuf, sync::Arc, time::Duration};
 
 use axum::{extract::Request, http::StatusCode, response::IntoResponse, routing};
 use tokio::signal;
 use tower_http::services::ServeDir;
+
+mod middleware;
 
 const DATABASE_PATH: &str = "REMOTEHIRO_DATABASE_PATH";
 const WAREHOUSE_DATABASE_PATH: &str = "REMOTEHIRO_WAREHOUSE_DATABASE_PATH";
@@ -276,6 +278,11 @@ pub async fn run<'k>() -> Result<(), ServerError<'k>> {
             }),
         )
         .layer(tower_http::compression::CompressionLayer::new())
+        .layer(tower_http::timeout::TimeoutLayer::with_status_code(
+            StatusCode::REQUEST_TIMEOUT,
+            Duration::from_secs(10),
+        ))
+        .layer(axum::middleware::from_fn(middleware::add_security_headers))
         .nest_service(
             "/assets",
             ServeDir::new(server_config.static_assets_path.as_path())
