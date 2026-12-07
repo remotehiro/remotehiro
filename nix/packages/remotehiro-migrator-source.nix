@@ -10,7 +10,7 @@
       sha256 = "sha256-MnxjdlT3lo1Iia+ZhINTSUnzpGWi/xc2hW5c4pthpH4=";
       rev = "0435508db2886c25d7cfdb6e7727e1ab70e9f6f4";
       name = "data-migrations";
-     })
+    })
   ];
 
   sourceRoot = ".";

@@ -31,7 +31,7 @@
     cargo-watch
     dive
 
-    nodejs_22
+    nodejs_24
     prefetch-npm-deps
 
     sass
@@ -54,7 +54,6 @@
     # LSPs
     nil
     some-sass-language-server
-
 
     pkgs-unstable.sqlite
     pkgs-unstable.sqlite.dev

@@ -1,6 +1,6 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     git-hooks.url = "github:cachix/git-hooks.nix";
@@ -86,7 +86,7 @@
           };
 
           # Common arguments can be set here to avoid repeating them later
-          commonArgs = rec {
+          commonArgs = {
             inherit src;
             inherit version;
             strictDeps = true;
@@ -105,11 +105,6 @@
               pkgs.libclang.lib
             ] ++ pkgs.lib.optionals pkgs.stdenv.isDarwin (with pkgs; [
               libiconv
-              darwin.apple_sdk.frameworks.CoreFoundation
-              darwin.apple_sdk.frameworks.CoreServices
-              darwin.apple_sdk.frameworks.Security
-              darwin.apple_sdk.frameworks.SystemConfiguration
-            ]) ++ pkgs.lib.optionals pkgs.stdenv.isLinux (with pkgs; [
             ]);
 
             nativeBuildInputs = with pkgs; [
