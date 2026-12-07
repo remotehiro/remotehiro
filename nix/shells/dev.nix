@@ -13,7 +13,6 @@
   REMOTEHIRO_DATABASE_PATH = "remotehiro.db";
   REMOTEHIRO_WAREHOUSE_DATABASE_PATH = "warehouse.db";
   REMOTEHIRO_CURRENCY_EXCHANGE_DATABASE_PATH = "eurofxref-hist.db3";
-  REMOTEHIRO_SERVER_TEMPLATES_PATH = "templates";
   REMOTEHIRO_SERVER_STATIC_ASSETS_PATH = "public";
   REMOTEHIRO_SERVER_VERSION = "dev";
   REMOTEHIRO_SERVER_PORT = "8080";
@@ -72,7 +71,6 @@
 
     moneyman
 
-    djlint
     prettier
     stylelint
     nixpkgs-fmt

@@ -75,12 +75,10 @@
             filter = path: type:
               (pkgs.lib.hasSuffix "\.css" path) ||
               (pkgs.lib.hasSuffix "\.js" path) ||
-              (pkgs.lib.hasSuffix "\.html" path) ||
               (pkgs.lib.hasSuffix "\.webp" path) ||
               (pkgs.lib.hasSuffix "VERSION" path) ||
               (pkgs.lib.hasSuffix "\.sql" path) ||
               (pkgs.lib.hasInfix "/assets/" path) ||
-              (pkgs.lib.hasInfix "/templates/" path) ||
               (craneLib.filterCargoSources path type)
             ;
           };

@@ -16,13 +16,13 @@ tag.workspace = true
 employment.workspace = true
 libhtmx.workspace = true
 database.workspace = true
+html.workspace = true
 
 su_sqlite.workspace = true
-su_template.workspace = true
 
 axum.workspace = true
 axum-extra.workspace = true
-minijinja.workspace = true
+maud.workspace = true
 
 rusqlite.workspace = true
 deadpool-sqlite.workspace = true
@@ -33,7 +33,7 @@ serde_html_form.workspace = true
 tracing.workspace = true
 
 rss.workspace = true
-time.workspace = true
+time = { workspace = true, features = ["macros"] }
 slug.workspace = true
 
 resvg.workspace = true

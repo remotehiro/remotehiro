@@ -1,8 +1,8 @@
 use std::num::NonZero;
 
 use rusqlite::{
-    types::{Null, ToSqlOutput},
     ToSql,
+    types::{Null, ToSqlOutput},
 };
 use serde::{Deserialize, Serialize};
 use time::{Duration, OffsetDateTime};

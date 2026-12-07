@@ -2,7 +2,7 @@ use std::sync::Arc;
 
 use axum::{
     extract::{Path, State},
-    http::{header::InvalidHeaderValue, HeaderMap, HeaderValue, StatusCode},
+    http::{HeaderMap, HeaderValue, StatusCode, header::InvalidHeaderValue},
     response::IntoResponse,
 };
 use axum_extra::extract::CookieJar;
@@ -13,7 +13,6 @@ use crate::HandlerEnv;
 pub enum GetJobError {
     Id,
     Repo(crate::service::RepoError),
-    Template(su_template::RenderTemplateError),
     ETag(InvalidHeaderValue),
 }
 
@@ -33,12 +32,6 @@ impl From<crate::service::RepoError> for GetJobError {
     }
 }
 
-impl From<su_template::RenderTemplateError> for GetJobError {
-    fn from(value: su_template::RenderTemplateError) -> Self {
-        Self::Template(value)
-    }
-}
-
 impl From<InvalidHeaderValue> for GetJobError {
     fn from(value: InvalidHeaderValue) -> Self {
         Self::ETag(value)
@@ -50,7 +43,6 @@ impl std::fmt::Display for GetJobError {
         match self {
             GetJobError::Id => write!(f, "not a valid job ID"),
             GetJobError::Repo(err) => write!(f, "{}", err),
-            GetJobError::Template(err) => write!(f, "{}", err),
             GetJobError::ETag(err) => write!(f, "etag encode error {}", err),
         }
     }
@@ -112,6 +104,6 @@ pub async fn run(
     let etag = HeaderValue::from_str(etag.as_ref())?;
     res_headers.insert("etag", etag);
 
-    let html = crate::view::render_view(&env.template, page, query)?;
+    let html = crate::view::render_view(page, query);
     Ok((res_headers, html).into_response())
 }

@@ -1,8 +1,8 @@
 use std::sync::Arc;
 
-use axum::{extract::State, http::StatusCode, response::IntoResponse, Json};
+use axum::{Json, extract::State, http::StatusCode, response::IntoResponse};
 
-use crate::{service, HandlerEnv};
+use crate::{HandlerEnv, service};
 
 #[derive(Debug)]
 pub enum PostGenerateAggregationError {

@@ -1,6 +1,6 @@
 use std::{collections::HashSet, path::PathBuf};
 
-use rusqlite::{functions::FunctionFlags, Connection};
+use rusqlite::{Connection, functions::FunctionFlags};
 use serde_json::json;
 
 pub fn json_concat_array(conn: &Connection) -> Result<(), rusqlite::Error> {

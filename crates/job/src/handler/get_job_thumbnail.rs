@@ -2,7 +2,7 @@ use std::sync::Arc;
 
 use axum::{
     extract::{Path, State},
-    http::{header::InvalidHeaderValue, HeaderMap, HeaderValue, StatusCode},
+    http::{HeaderMap, HeaderValue, StatusCode, header::InvalidHeaderValue},
     response::IntoResponse,
 };
 use axum_extra::extract::CookieJar;
@@ -13,7 +13,6 @@ use crate::HandlerEnv;
 pub enum GetJobThumbnailError {
     Id,
     Repo(crate::service::RepoError),
-    Template(su_template::RenderTemplateError),
     ETag(InvalidHeaderValue),
 }
 
@@ -33,12 +32,6 @@ impl From<crate::service::RepoError> for GetJobThumbnailError {
     }
 }
 
-impl From<su_template::RenderTemplateError> for GetJobThumbnailError {
-    fn from(value: su_template::RenderTemplateError) -> Self {
-        Self::Template(value)
-    }
-}
-
 impl From<InvalidHeaderValue> for GetJobThumbnailError {
     fn from(value: InvalidHeaderValue) -> Self {
         Self::ETag(value)
@@ -50,7 +43,6 @@ impl std::fmt::Display for GetJobThumbnailError {
         match self {
             GetJobThumbnailError::Id => write!(f, "not a valid job ID"),
             GetJobThumbnailError::Repo(err) => write!(f, "{}", err),
-            GetJobThumbnailError::Template(err) => write!(f, "{}", err),
             GetJobThumbnailError::ETag(err) => write!(f, "etag encode error {}", err),
         }
     }
@@ -88,6 +80,6 @@ pub async fn run(
     )
     .await?;
 
-    let html = crate::view::render_job_thumbnail(&env.template, page.job).unwrap();
+    let html = crate::view::render_job_thumbnail(page.job).unwrap();
     Ok((res_headers, html).into_response())
 }

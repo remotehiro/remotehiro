@@ -2,7 +2,6 @@ use std::{fmt::Display, string::FromUtf8Error};
 
 #[derive(Debug)]
 pub enum RenderRssError {
-    Template(su_template::RenderTemplateError),
     TimeFormat(time::error::Format),
     Utf8(FromUtf8Error),
     Rss(rss::Error),
@@ -23,12 +22,6 @@ impl From<rss::Error> for RenderRssError {
 impl From<time::error::Format> for RenderRssError {
     fn from(err: time::error::Format) -> Self {
         Self::TimeFormat(err)
-    }
-}
-
-impl From<su_template::RenderTemplateError> for RenderRssError {
-    fn from(err: su_template::RenderTemplateError) -> Self {
-        Self::Template(err)
     }
 }
 
