@@ -292,31 +292,28 @@ pub async fn run<'k>() -> Result<(), ServerError<'k>> {
 
     axum::serve(listener, app)
         .with_graceful_shutdown(shutdown_signal())
-        .await?;
+        .await;
 
     Ok(())
 }
 
 async fn shutdown_signal() {
-    let ctrl_c = async {
+    let ctrl_c = std::pin::pin!(async {
         signal::ctrl_c()
             .await
             .expect("failed to install Ctrl+C handler");
-    };
+    });
 
     #[cfg(unix)]
-    let terminate = async {
+    let terminate = std::pin::pin!(async {
         signal::unix::signal(signal::unix::SignalKind::terminate())
             .expect("failed to install signal handler")
             .recv()
             .await;
-    };
+    });
 
     #[cfg(not(unix))]
-    let terminate = std::future::pending::<()>();
+    let terminate = std::pin::pin!(std::future::pending::<()>());
 
-    tokio::select! {
-        () = ctrl_c => {},
-        () = terminate => {},
-    }
+    futures_util::future::select(ctrl_c, terminate).await;
 }

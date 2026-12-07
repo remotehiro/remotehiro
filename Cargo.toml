@@ -43,7 +43,7 @@ su_sqlite = { git = "https://github.com/sekunho/pkg.git", branch = "main" }
 deadpool-sqlite = { version = "0.15", default-features = false }
 
 # Web
-axum = { version = "0.8", features = [
+axum = { git = "https://github.com/tokio-rs/axum", rev = "6ab6f99aac9428f1acc0e21871e86f12a1e5384e", features = [
   "http1",
   "json",
   "tokio",
@@ -87,7 +87,8 @@ resvg = { version = "0.48.0", default-features = false, features = [
 ] }
 
 # Async
-tokio = { version = "1.44", features = ["rt-multi-thread", "signal"] }
+tokio = { version = "1.54", features = ["rt-multi-thread", "signal"] }
+futures-util = { version = "0.3", default-features = false }
 
 time = { version = "0.3", features = ["serde"], default-features = false }
 
@@ -106,3 +107,6 @@ expect_used = "deny"
 panic = "deny"
 indexing_slicing = "deny"
 dbg_macro = "deny"
+
+[patch.crates-io]
+axum-core = { git = "https://github.com/tokio-rs/axum", rev = "6ab6f99aac9428f1acc0e21871e86f12a1e5384e", default-features = false }
