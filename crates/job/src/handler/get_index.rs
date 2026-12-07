@@ -36,7 +36,7 @@ impl From<crate::service::RepoError> for IndexError {
 impl std::fmt::Display for IndexError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            IndexError::Repo(repo_error) => write!(f, "{}", repo_error),
+            IndexError::Repo(repo_error) => write!(f, "{repo_error}"),
         }
     }
 }
@@ -56,7 +56,7 @@ pub(crate) async fn run(
 ) -> Result<(CookieJar, Html<String>), IndexError> {
     let total = std::time::Instant::now();
     tracing::info!("Handling request...");
-    let query_str = serde_html_form::to_string(filters.clone()).unwrap_or("".to_owned());
+    let query_str = serde_html_form::to_string(filters.clone()).unwrap_or(String::new());
     jar = jar.add(Cookie::new("query", query_str));
 
     let html = if hx_request.0 {

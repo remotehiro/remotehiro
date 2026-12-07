@@ -1,7 +1,7 @@
 use rusqlite::Transaction;
 use serde_json::json;
 
-pub fn list<'t>(txn: &Transaction<'t>) -> Result<Vec<model::tag::Tag>, rusqlite::Error> {
+pub fn list(txn: &Transaction<'_>) -> Result<Vec<model::tag::Tag>, rusqlite::Error> {
     let mut statement = txn.prepare(crate::sql::SELECT_TAGS_QUERY)?;
 
     let tags = statement
@@ -11,10 +11,7 @@ pub fn list<'t>(txn: &Transaction<'t>) -> Result<Vec<model::tag::Tag>, rusqlite:
     Ok(tags)
 }
 
-pub fn bulk_upsert<'t>(
-    txn: &Transaction<'t>,
-    tags: Vec<&str>,
-) -> Result<Vec<i64>, rusqlite::Error> {
+pub fn bulk_upsert(txn: &Transaction<'_>, tags: Vec<&str>) -> Result<Vec<i64>, rusqlite::Error> {
     let mut statement = txn.prepare(crate::sql::INSERT_TAGS_QUERY)?;
 
     let tag_ids = statement

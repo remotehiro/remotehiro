@@ -2,8 +2,8 @@ use model::error::DbError;
 use rusqlite::Transaction;
 use serde_json::json;
 
-pub fn list<'t>(
-    txn: &Transaction<'t>,
+pub fn list(
+    txn: &Transaction<'_>,
     filters: model::job::RepoIndexFilters,
 ) -> Result<Vec<model::job::Job>, DbError> {
     let t_prepare = std::time::Instant::now();
@@ -35,10 +35,7 @@ pub fn list<'t>(
     Ok(jobs)
 }
 
-pub fn get<'t>(
-    txn: &Transaction<'t>,
-    job_id: model::job::JobId,
-) -> Result<model::job::Job, DbError> {
+pub fn get(txn: &Transaction<'_>, job_id: model::job::JobId) -> Result<model::job::Job, DbError> {
     let mut statement = txn.prepare(crate::sql::SELECT_JOBS_QUERY)?;
     let filters = model::job::RepoIndexFilters {
         job_id: Some(job_id),

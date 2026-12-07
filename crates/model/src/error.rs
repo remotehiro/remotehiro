@@ -31,8 +31,8 @@ impl From<rusqlite::types::FromSqlError> for DbError {
 impl Display for DbError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            DbError::Rusqlite(error) => write!(f, "failed to execute query"),
-            DbError::Deserialize(error) => write!(f, "failed to deserialize rows"),
+            DbError::Rusqlite(_error) => write!(f, "failed to execute query"),
+            DbError::Deserialize(_error) => write!(f, "failed to deserialize rows"),
         }
     }
 }

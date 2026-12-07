@@ -94,7 +94,7 @@ pub fn render_index_rss(
 ) -> Result<String, crate::error::RenderRssError> {
     let mut items: Vec<rss::Item> = Vec::new();
 
-    for job in jobs.iter() {
+    for job in &jobs {
         let guid = rss::GuidBuilder::default()
             .value(format!(
                 "{}-{}",
@@ -156,7 +156,7 @@ pub fn render_job_thumbnail(job: model::job::Job) -> Result<Vec<u8>, ()> {
     };
 
     opt.fontdb_mut().load_system_fonts();
-    let tree = usvg::Tree::from_data(&svg.as_bytes(), &opt).unwrap();
+    let tree = usvg::Tree::from_data(svg.as_bytes(), &opt).unwrap();
 
     let pixmap_size = tree.size().to_int_size();
     let mut pixmap = tiny_skia::Pixmap::new(pixmap_size.width(), pixmap_size.height()).unwrap();
@@ -165,6 +165,7 @@ pub fn render_job_thumbnail(job: model::job::Job) -> Result<Vec<u8>, ()> {
     Ok(pixmap.encode_png().unwrap())
 }
 
+#[must_use]
 pub fn render_sitemap(jobs: &[model::job::Job]) -> String {
     html! {
         (PreEscaped(r#"<?xml version="1.0" encoding="UTF-8"?>"#))

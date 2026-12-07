@@ -48,12 +48,12 @@ pub fn json_array_intersect(conn: &Connection) -> Result<(), rusqlite::Error> {
             let json_a = ctx.get::<serde_json::Value>(0)?;
             let json_b = ctx.get::<serde_json::Value>(1)?;
 
-            let mut array_a = match json_a {
+            let array_a = match json_a {
                 serde_json::Value::Array(values) => Ok(values),
                 _ => Err(rusqlite::Error::InvalidQuery),
             }?;
 
-            let mut array_b = match json_b {
+            let array_b = match json_b {
                 serde_json::Value::Array(values) => Ok(values),
                 _ => Err(rusqlite::Error::InvalidQuery),
             }?;

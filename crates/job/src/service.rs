@@ -38,10 +38,10 @@ impl From<model::error::DbError> for RepoError {
 impl Display for RepoError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            RepoError::Rusqlite(error) => write!(f, "{}", error),
-            RepoError::Pool(pool_error) => write!(f, "{}", pool_error),
-            RepoError::Interact(interact_error) => write!(f, "{}", interact_error),
-            RepoError::Db(db_error) => write!(f, "{}", db_error),
+            RepoError::Rusqlite(error) => write!(f, "{error}"),
+            RepoError::Pool(pool_error) => write!(f, "{pool_error}"),
+            RepoError::Interact(interact_error) => write!(f, "{interact_error}"),
+            RepoError::Db(db_error) => write!(f, "{db_error}"),
         }
     }
 }
@@ -93,7 +93,7 @@ pub async fn list_jobs(
     let result = conn
         .interact(
             move |conn: &mut rusqlite::Connection| -> Result<Vec<model::job::Job>, model::error::DbError> {
-                database::attach_warehouse_db(&conn, &warehouse_db_path)?;
+                database::attach_warehouse_db(conn, &warehouse_db_path)?;
 
                 let result = exec_list_jobs(conn, filters);
                 database::detach_warehouse_db(conn)?;
@@ -170,7 +170,7 @@ pub async fn index_jobs_page(
     let result = conn
         .interact(
             move |conn| -> Result<model::job::IndexPage, model::error::DbError> {
-                database::attach_warehouse_db(&conn, &warehouse_db_path)?;
+                database::attach_warehouse_db(conn, &warehouse_db_path)?;
                 let result = exec_index_jobs_page(conn, filters, build_info);
                 database::detach_warehouse_db(conn)?;
                 result
@@ -206,7 +206,7 @@ pub async fn get_job_page(
     let result = conn
         .interact(
             move |conn| -> Result<model::job::ViewPage, model::error::DbError> {
-                database::attach_warehouse_db(&conn, &warehouse_db_path)?;
+                database::attach_warehouse_db(conn, &warehouse_db_path)?;
                 let result = exec_get_job_page(conn, job_id, build_info);
                 database::detach_warehouse_db(conn)?;
                 result
@@ -245,9 +245,9 @@ impl From<rusqlite::Error> for InsertJobError {
 impl std::fmt::Display for InsertJobError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            InsertJobError::Interact(interact_error) => write!(f, "{}", interact_error),
-            InsertJobError::Pool(pool_error) => write!(f, "{}", pool_error),
-            InsertJobError::Transaction(error) => write!(f, "{}", error),
+            InsertJobError::Interact(interact_error) => write!(f, "{interact_error}"),
+            InsertJobError::Pool(pool_error) => write!(f, "{pool_error}"),
+            InsertJobError::Transaction(error) => write!(f, "{error}"),
         }
     }
 }
@@ -262,12 +262,12 @@ pub async fn get_job(
     let result = conn
         .interact(
             move |conn| -> Result<model::job::Job, model::error::DbError> {
-                database::attach_warehouse_db(&conn, &warehouse_db_path)?;
+                database::attach_warehouse_db(conn, &warehouse_db_path)?;
                 let txn = conn.transaction()?;
                 let result = repository::get(&txn, job_id);
                 txn.commit()?;
                 database::detach_warehouse_db(conn)?;
-                Ok(result?)
+                result
             },
         )
         .await??;

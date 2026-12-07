@@ -15,6 +15,7 @@ pub struct HandlerEnv {
 }
 
 impl HandlerEnv {
+    #[must_use]
     pub fn new(
         warehouse_database: Arc<su_sqlite::handle::Handle>,
         remotehiro_db_path: PathBuf,

@@ -43,8 +43,8 @@ impl From<crate::error::RenderRssError> for IndexError {
 impl std::fmt::Display for IndexError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            IndexError::Repo(repo_error) => write!(f, "{}", repo_error),
-            IndexError::Rss(render_rss_error) => write!(f, "{}", render_rss_error),
+            IndexError::Repo(repo_error) => write!(f, "{repo_error}"),
+            IndexError::Rss(render_rss_error) => write!(f, "{render_rss_error}"),
         }
     }
 }
@@ -64,7 +64,7 @@ pub(crate) async fn run(
 ) -> Result<(CookieJar, HeaderMap, String), IndexError> {
     tracing::info!("Handling request...");
     let mut headers = HeaderMap::new();
-    let query_str = serde_html_form::to_string(filters.clone()).unwrap_or("".to_owned());
+    let query_str = serde_html_form::to_string(filters.clone()).unwrap_or(String::new());
     jar = jar.add(Cookie::new("query", query_str));
 
     headers.insert(

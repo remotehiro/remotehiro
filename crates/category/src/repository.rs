@@ -1,6 +1,6 @@
 use rusqlite::Transaction;
 
-pub fn list<'t>(txn: &Transaction<'t>) -> Result<Vec<model::category::Category>, rusqlite::Error> {
+pub fn list(txn: &Transaction<'_>) -> Result<Vec<model::category::Category>, rusqlite::Error> {
     let mut statement = txn.prepare(crate::sql::SELECT_CATEGORY_QUERY)?;
 
     let categories = statement
@@ -10,8 +10,8 @@ pub fn list<'t>(txn: &Transaction<'t>) -> Result<Vec<model::category::Category>,
     Ok(categories)
 }
 
-pub fn list_has_jobs<'t>(
-    txn: &Transaction<'t>,
+pub fn list_has_jobs(
+    txn: &Transaction<'_>,
 ) -> Result<Vec<model::category::Category>, rusqlite::Error> {
     let mut statement = txn.prepare(crate::sql::SELECT_CATEGORY_HAS_JOBS_QUERY)?;
 

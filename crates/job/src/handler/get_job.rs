@@ -42,8 +42,8 @@ impl std::fmt::Display for GetJobError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             GetJobError::Id => write!(f, "not a valid job ID"),
-            GetJobError::Repo(err) => write!(f, "{}", err),
-            GetJobError::ETag(err) => write!(f, "etag encode error {}", err),
+            GetJobError::Repo(err) => write!(f, "{err}"),
+            GetJobError::ETag(err) => write!(f, "etag encode error {err}"),
         }
     }
 }
@@ -64,7 +64,7 @@ pub async fn run(
     tracing::info!("Handling request...");
     let job_id = slug.split('-').collect::<Vec<&str>>();
     let query = jar.get("query");
-    let query = query.map(|c| c.value());
+    let query = query.map(axum_extra::extract::cookie::Cookie::value);
     let mut res_headers = HeaderMap::new();
 
     res_headers.insert(
@@ -85,7 +85,7 @@ pub async fn run(
         let job =
             crate::service::get_job(&env.database, env.warehouse_db_path.clone(), job_id).await?;
         let ts = job.updated_at.unix_timestamp();
-        let etag = format!("\"{}\"", ts);
+        let etag = format!("\"{ts}\"");
 
         if *req_etag == etag {
             return Ok((StatusCode::NOT_MODIFIED, res_headers).into_response());
@@ -100,7 +100,7 @@ pub async fn run(
     )
     .await?;
     let updated_at = page.job.updated_at.unix_timestamp();
-    let etag = format!("\"{}\"", updated_at);
+    let etag = format!("\"{updated_at}\"");
     let etag = HeaderValue::from_str(etag.as_ref())?;
     res_headers.insert("etag", etag);
 

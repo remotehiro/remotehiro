@@ -18,6 +18,7 @@ pub struct HandlerEnv {
 }
 
 impl HandlerEnv {
+    #[must_use]
     pub fn new(
         database: Arc<su_sqlite::handle::Handle>,
         build_info: model::server::BuildInfo,
@@ -26,9 +27,9 @@ impl HandlerEnv {
     ) -> Self {
         Self {
             database,
-            build_info,
             currency_exchange_db_path,
             warehouse_db_path,
+            build_info,
         }
     }
 

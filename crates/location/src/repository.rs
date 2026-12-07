@@ -1,9 +1,7 @@
-use std::path::Path;
-
 use rusqlite::Transaction;
 
-pub fn list_regions<'t>(
-    txn: &Transaction<'t>,
+pub fn list_regions(
+    txn: &Transaction<'_>,
 ) -> Result<Vec<model::location::Region>, rusqlite::Error> {
     let mut statement = txn.prepare(crate::sql::SELECT_REGIONS_QUERY)?;
 
@@ -14,8 +12,8 @@ pub fn list_regions<'t>(
     Ok(regions)
 }
 
-pub fn list_countries<'t>(
-    txn: &Transaction<'t>,
+pub fn list_countries(
+    txn: &Transaction<'_>,
 ) -> Result<Vec<model::location::Country>, rusqlite::Error> {
     let mut statement = txn.prepare(crate::sql::SELECT_COUNTRIES_QUERY)?;
 

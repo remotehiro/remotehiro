@@ -1,8 +1,8 @@
 use rusqlite::Transaction;
 use serde_json::json;
 
-pub fn bulk_delete_jobs_location_salaries_in_alt_currencies<'t>(
-    txn: &Transaction<'t>,
+pub fn bulk_delete_jobs_location_salaries_in_alt_currencies(
+    txn: &Transaction<'_>,
     job_ids: Option<Vec<model::job::JobId>>,
 ) -> Result<(), rusqlite::Error> {
     let mut statement =
@@ -14,8 +14,8 @@ pub fn bulk_delete_jobs_location_salaries_in_alt_currencies<'t>(
     Ok(())
 }
 
-pub fn generate_jobs_location_salaries_in_alt_currencies<'t>(
-    txn: &Transaction<'t>,
+pub fn generate_jobs_location_salaries_in_alt_currencies(
+    txn: &Transaction<'_>,
     job_ids: Option<Vec<model::job::JobId>>,
 ) -> Result<(), rusqlite::Error> {
     let mut statement =
@@ -27,8 +27,8 @@ pub fn generate_jobs_location_salaries_in_alt_currencies<'t>(
     Ok(())
 }
 
-pub fn bulk_delete_jobs_tags<'t>(
-    txn: &Transaction<'t>,
+pub fn bulk_delete_jobs_tags(
+    txn: &Transaction<'_>,
     job_ids: Option<Vec<model::job::JobId>>,
 ) -> Result<(), rusqlite::Error> {
     let mut statement = txn.prepare(crate::sql::BULK_DELETE_JOBS_TAGS_QUERY)?;
@@ -39,8 +39,8 @@ pub fn bulk_delete_jobs_tags<'t>(
     Ok(())
 }
 
-pub fn generate_jobs_tags<'t>(
-    txn: &Transaction<'t>,
+pub fn generate_jobs_tags(
+    txn: &Transaction<'_>,
     job_ids: Option<Vec<model::job::JobId>>,
 ) -> Result<(), rusqlite::Error> {
     let mut statement = txn.prepare(crate::sql::GENERATE_JOBS_TAGS_QUERY)?;

@@ -60,7 +60,7 @@ impl ServerConfig {
                 }
             })?);
 
-        let nix_path = std::env::var(NIX_PATH).ok().map(|path| PathBuf::from(path));
+        let nix_path = std::env::var(NIX_PATH).ok().map(PathBuf::from);
         let commit_hash = std::env::var(COMMIT_HASH).ok();
         let version = std::env::var(VERSION).ok().unwrap_or("dev".to_string());
         let port = std::env::var(SERVER_PORT)
@@ -110,7 +110,7 @@ impl<'k> From<ServerConfigError<'k>> for ServerError<'k> {
     }
 }
 
-impl<'k> From<su_sqlite::handle::CreateHandleError> for ServerError<'k> {
+impl From<su_sqlite::handle::CreateHandleError> for ServerError<'_> {
     fn from(err: su_sqlite::handle::CreateHandleError) -> Self {
         Self::SqliteHandle(err)
     }
@@ -119,9 +119,9 @@ impl<'k> From<su_sqlite::handle::CreateHandleError> for ServerError<'k> {
 impl std::fmt::Display for ServerError<'_> {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            ServerError::Io(error) => write!(f, "{}", error),
-            ServerError::Config(config_error) => write!(f, "{}", config_error),
-            ServerError::SqliteHandle(create_handle_error) => write!(f, "{}", create_handle_error),
+            ServerError::Io(error) => write!(f, "{error}"),
+            ServerError::Config(config_error) => write!(f, "{config_error}"),
+            ServerError::SqliteHandle(create_handle_error) => write!(f, "{create_handle_error}"),
         }
     }
 }
@@ -150,7 +150,7 @@ impl From<job::service::RepoError> for SitemapError {
 impl std::fmt::Display for SitemapError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            SitemapError::Repo(repo_error) => write!(f, "{}", repo_error),
+            SitemapError::Repo(repo_error) => write!(f, "{repo_error}"),
         }
     }
 }
@@ -180,14 +180,14 @@ pub async fn run<'k>() -> Result<(), ServerError<'k>> {
     let mut db_handle = su_sqlite::handle::Handle::builder(database_path.clone());
 
     db_handle.set_read_post_create(Some(|conn| {
-        database::json_concat_array(&conn)?;
-        database::json_array_intersect(&conn)?;
+        database::json_concat_array(conn)?;
+        database::json_array_intersect(conn)?;
         Ok(())
     }));
 
     db_handle.set_write_post_create(Some(|conn| {
-        database::json_concat_array(&conn)?;
-        database::json_array_intersect(&conn)?;
+        database::json_concat_array(conn)?;
+        database::json_array_intersect(conn)?;
         Ok(())
     }));
 
@@ -309,7 +309,7 @@ async fn shutdown_signal() {
     let terminate = std::future::pending::<()>();
 
     tokio::select! {
-        _ = ctrl_c => {},
-        _ = terminate => {},
+        () = ctrl_c => {},
+        () = terminate => {},
     }
 }

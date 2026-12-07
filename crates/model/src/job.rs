@@ -249,6 +249,7 @@ pub struct RepoIndexFilters {
 }
 
 impl Currency {
+    #[must_use]
     pub fn to_symbol(&self) -> String {
         match self {
             Currency::EUR => "€",
@@ -354,7 +355,7 @@ impl TryFrom<&rusqlite::Row<'_>> for Job {
             visa_sponsorship: row.get("visa_sponsorship").inspect_err(|err| tracing::error!(column = "visa_sponsorship", error = %err, "row.get failed"))?,
             offers_equity: row.get("offers_equity").inspect_err(|err| tracing::error!(column = "offers_equity", error = %err, "row.get failed"))?,
             delisted_at: row.get("delisted_at").inspect_err(|err| tracing::error!(column = "delisted_at", error = %err, "row.get failed"))?,
-            relative_posted_at: relative_posted_at,
+            relative_posted_at,
             description_html: row.get("description_html").inspect_err(|err| tracing::error!(column = "description_html", error = %err, "row.get failed"))?,
         })
     }

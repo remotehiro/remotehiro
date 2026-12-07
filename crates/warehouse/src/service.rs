@@ -30,9 +30,9 @@ impl From<deadpool_sqlite::InteractError> for RepoError {
 impl Display for RepoError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            RepoError::Db(error) => write!(f, "{}", error),
-            RepoError::Pool(pool_error) => write!(f, "{}", pool_error),
-            RepoError::Interact(interact_error) => write!(f, "{}", interact_error),
+            RepoError::Db(error) => write!(f, "{error}"),
+            RepoError::Pool(pool_error) => write!(f, "{pool_error}"),
+            RepoError::Interact(interact_error) => write!(f, "{interact_error}"),
         }
     }
 }
@@ -55,12 +55,12 @@ pub async fn generate_jobs_location_salaries_in_alt_currencies(
 ) -> Result<(), RepoError> {
     let conn = warehouse_db_handle.get_write_conn().await?;
     conn.interact(move |conn| -> Result<(), rusqlite::Error> {
-        database::attach_remotehiro_db(&conn, &remotehiro_db_path)?;
-        database::attach_currency_exchange_db(&conn, &currency_exchange_db_path)?;
+        database::attach_remotehiro_db(conn, &remotehiro_db_path)?;
+        database::attach_currency_exchange_db(conn, &currency_exchange_db_path)?;
         let txn = conn.transaction()?;
         let result =
             repository::bulk_delete_jobs_location_salaries_in_alt_currencies(&txn, job_ids.clone())
-                .and_then(|_| {
+                .and_then(|()| {
                     repository::generate_jobs_location_salaries_in_alt_currencies(&txn, job_ids)
                 });
         txn.commit()?;
@@ -80,11 +80,11 @@ pub async fn generate_jobs_tags(
 ) -> Result<(), RepoError> {
     let conn = warehouse_db_handle.get_write_conn().await?;
     conn.interact(move |conn| -> Result<(), rusqlite::Error> {
-        database::attach_remotehiro_db(&conn, &remotehiro_db_path)?;
-        database::attach_currency_exchange_db(&conn, &currency_exchange_db_path)?;
+        database::attach_remotehiro_db(conn, &remotehiro_db_path)?;
+        database::attach_currency_exchange_db(conn, &currency_exchange_db_path)?;
         let txn = conn.transaction()?;
         let result = repository::bulk_delete_jobs_tags(&txn, job_ids.clone())
-            .and_then(|_| repository::generate_jobs_tags(&txn, job_ids));
+            .and_then(|()| repository::generate_jobs_tags(&txn, job_ids));
         txn.commit()?;
         database::detach_remotehiro_db(conn)?;
         database::detach_currency_exchange_db(conn)?;

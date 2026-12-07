@@ -2,10 +2,9 @@ use std::sync::Arc;
 
 use axum::{
     extract::{Path, State},
-    http::{HeaderMap, HeaderValue, StatusCode, header::InvalidHeaderValue},
+    http::{HeaderMap, HeaderValue, header::InvalidHeaderValue},
     response::IntoResponse,
 };
-use axum_extra::extract::CookieJar;
 
 use crate::HandlerEnv;
 
@@ -42,8 +41,8 @@ impl std::fmt::Display for GetJobThumbnailError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             GetJobThumbnailError::Id => write!(f, "not a valid job ID"),
-            GetJobThumbnailError::Repo(err) => write!(f, "{}", err),
-            GetJobThumbnailError::ETag(err) => write!(f, "etag encode error {}", err),
+            GetJobThumbnailError::Repo(err) => write!(f, "{err}"),
+            GetJobThumbnailError::ETag(err) => write!(f, "etag encode error {err}"),
         }
     }
 }

@@ -7,6 +7,6 @@ async fn main() {
         .init();
 
     if let Err(err) = server::run().await {
-        eprintln!("failed to run server. reason: {:#?}", err)
+        eprintln!("failed to run server. reason: {err:#?}");
     }
 }

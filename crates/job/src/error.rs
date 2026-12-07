@@ -27,6 +27,6 @@ impl From<time::error::Format> for RenderRssError {
 
 impl Display for RenderRssError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}", self)
+        write!(f, "{self}")
     }
 }
