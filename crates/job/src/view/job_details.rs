@@ -1,4 +1,4 @@
-use html::helpers::{comma_split, human_duration, render_markdown};
+use html::helpers::{comma_split, human_duration};
 use maud::{Markup, PreEscaped, html};
 use model::job::Job;
 
@@ -118,6 +118,8 @@ pub(crate) fn job_details(job: &Job) -> Markup {
             }
         }
 
-        (PreEscaped(render_markdown(&job.description)))
+        @if let Some(description_html) = &job.description_html {
+            (PreEscaped(description_html))
+        }
     }
 }

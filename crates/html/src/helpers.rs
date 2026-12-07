@@ -1,4 +1,4 @@
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 
 use time::Duration;
 
@@ -42,18 +42,6 @@ pub fn human_duration(duration: Duration) -> String {
         dur if (3_600..86_400).contains(&dur) => format!("{}h", duration.whole_hours()),
         _dur => format!("{}d", duration.whole_days()),
     }
-}
-
-#[must_use]
-pub fn render_markdown(markdown_input: &str) -> String {
-    let parser = pulldown_cmark::Parser::new(markdown_input);
-    let mut html_output = String::new();
-
-    pulldown_cmark::html::push_html(&mut html_output, parser);
-
-    let mut url_schemes = HashSet::new();
-    url_schemes.insert("https");
-    html_output.clone()
 }
 
 fn a11y_fg_color(color_hex: &str) -> Option<i64> {
