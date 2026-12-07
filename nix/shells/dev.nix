@@ -27,6 +27,7 @@
 
   packages = with pkgs; [
     cargo-audit
+    cargo-deny
     cargo-watch
     cargo-features-manager
 
