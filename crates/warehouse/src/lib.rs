@@ -1,6 +1,6 @@
 use std::{path::PathBuf, sync::Arc};
 
-use axum::{routing, Router};
+use axum::{Router, routing};
 
 pub(crate) mod handler;
 pub(crate) mod repository;
