@@ -7,15 +7,14 @@ use axum::{
     response::{Html, IntoResponse},
 };
 use axum_extra::{
-    extract::{cookie::Cookie, CookieJar, Query},
     TypedHeader,
+    extract::{CookieJar, Query, cookie::Cookie},
 };
 use libhtmx::HxRequest;
 
 #[derive(Debug)]
 pub enum IndexError {
     Repo(crate::service::RepoError),
-    Template(su_template::RenderTemplateError),
 }
 
 impl std::error::Error for IndexError {
@@ -34,17 +33,10 @@ impl From<crate::service::RepoError> for IndexError {
     }
 }
 
-impl From<su_template::RenderTemplateError> for IndexError {
-    fn from(value: su_template::RenderTemplateError) -> Self {
-        Self::Template(value)
-    }
-}
-
 impl std::fmt::Display for IndexError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             IndexError::Repo(repo_error) => write!(f, "{}", repo_error),
-            IndexError::Template(render_template_error) => write!(f, "{}", render_template_error),
         }
     }
 }
@@ -79,7 +71,7 @@ pub(crate) async fn run(
         tracing::info!("timing: service::list_jobs = {:?}", t.elapsed());
 
         let t = std::time::Instant::now();
-        let html = crate::view::render_index_partial(&env.template, jobs, filters)?;
+        let html = crate::view::render_index_partial(jobs);
         tracing::info!("timing: view::render_index_partial = {:?}", t.elapsed());
         html
     } else {
@@ -95,8 +87,7 @@ pub(crate) async fn run(
         tracing::info!("timing: service::index_jobs_page = {:?}", t.elapsed());
 
         let t = std::time::Instant::now();
-        let html = crate::view::render_index(&env.template, index_page, filters)
-            .inspect_err(|e| tracing::error!("failed to render job page. reason: {e}"))?;
+        let html = crate::view::render_index(index_page, filters);
         tracing::info!("timing: view::render_index = {:?}", t.elapsed());
         html
     };

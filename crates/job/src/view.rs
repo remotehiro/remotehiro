@@ -1,47 +1,95 @@
+mod index_job;
+mod job;
+mod job_details;
+mod job_thumbnail;
+mod view_job;
+
 use axum::response::Html;
-use minijinja::{Value, value::Serde};
+use maud::{PreEscaped, Render, html};
 use resvg::{tiny_skia, usvg};
+use time::format_description::{
+    BorrowedFormatItem,
+    well_known::{Iso8601, iso8601},
+};
+
+pub use index_job::IndexJobPage;
+pub use view_job::ViewJobPage;
+
+pub(crate) const SERDE_CONFIG: iso8601::EncodedConfig = iso8601::Config::DEFAULT
+    .set_year_is_six_digits(true)
+    .encode();
+
+pub(crate) const OFFSET_DATE_TIME_FORMAT: &[BorrowedFormatItem<'_>] = time::macros::format_description!(
+    "[year]-[month]-[day] [hour]:[minute]:[second].[subsecond] [offset_hour sign:mandatory]:[offset_minute]:[offset_second]"
+);
+
+pub(crate) const SHORT_DATE_FORMAT: &[BorrowedFormatItem<'_>] =
+    time::macros::format_description!("[year]-[month]-[day]");
+
+pub(crate) const FULL_DATE_FORMAT: &[BorrowedFormatItem<'_>] =
+    time::macros::format_description!("[weekday], [month repr:long] [day padding:none] [year]");
+
+pub(crate) fn iso8601(datetime: time::OffsetDateTime) -> String {
+    datetime
+        .format(&Iso8601::<SERDE_CONFIG>)
+        .unwrap_or_default()
+}
+
+pub(crate) fn min_salary(location_salary: &model::job::LocationSalary) -> Option<i64> {
+    match location_salary.currency_code.as_str() {
+        "EUR" => Some(location_salary.min_salary_eur),
+        "USD" => Some(location_salary.min_salary_usd),
+        "JPY" => Some(location_salary.min_salary_jpy),
+        "GBP" => Some(location_salary.min_salary_gbp),
+        "AUD" => Some(location_salary.min_salary_aud),
+        "CAD" => Some(location_salary.min_salary_cad),
+        _ => None,
+    }
+}
+
+pub(crate) fn max_salary(location_salary: &model::job::LocationSalary) -> Option<i64> {
+    match location_salary.currency_code.as_str() {
+        "EUR" => location_salary.max_salary_eur,
+        "USD" => location_salary.max_salary_usd,
+        "JPY" => location_salary.max_salary_jpy,
+        "GBP" => location_salary.max_salary_gbp,
+        "AUD" => location_salary.max_salary_aud,
+        "CAD" => location_salary.max_salary_cad,
+        _ => None,
+    }
+}
 
 pub fn render_index(
-    template_handle: &su_template::Handle,
-    assigns: model::job::IndexPage,
+    index_page: model::job::IndexPage,
     filters: model::job::IndexFilters,
-) -> Result<Html<String>, su_template::RenderTemplateError> {
-    let context = minijinja::context! {
-        filters => Value::from(Serde(filters)),
-        assigns => Value::from(Serde(assigns)),
-    };
+) -> Html<String> {
+    let html = IndexJobPage {
+        index_page: &index_page,
+        filters: &filters,
+    }
+    .render()
+    .into_string();
 
-    let html = template_handle.render_template(context, "pages/index_job.html")?;
-    Ok(Html(html))
+    Html(html)
 }
 
-pub fn render_index_partial(
-    template_handle: &su_template::Handle,
-    jobs: Vec<model::job::Job>,
-    filters: model::job::IndexFilters,
-) -> Result<Html<String>, su_template::RenderTemplateError> {
-    let context = minijinja::context! {jobs => Value::from(Serde(jobs)), filters => Value::from(Serde(filters))};
-    let html = template_handle.render_template(context, "partials/job_entries.html")?;
-    Ok(Html(html))
+pub fn render_index_partial(jobs: Vec<model::job::Job>) -> Html<String> {
+    let html = html! {
+        @for j in &jobs {
+            (job::entry(j))
+        }
+    }
+    .into_string();
+
+    Html(html)
 }
 
-pub fn render_view(
-    template_handle: &su_template::Handle,
-    assigns: model::job::ViewPage,
-    query: Option<&str>,
-) -> Result<Html<String>, su_template::RenderTemplateError> {
-    let context = minijinja::context! {
-        assigns => Value::from(Serde(assigns)),
-        query => query,
-    };
-
-    let html = template_handle.render_template(context, "pages/view_job.html")?;
-    Ok(Html(html))
+pub fn render_view(page: model::job::ViewPage, query: Option<&str>) -> Html<String> {
+    let html = ViewJobPage { page: &page, query }.render().into_string();
+    Html(html)
 }
 
 pub fn render_index_rss(
-    template_handle: &su_template::Handle,
     jobs: Vec<model::job::Job>,
 ) -> Result<String, crate::error::RenderRssError> {
     let mut items: Vec<rss::Item> = Vec::new();
@@ -56,15 +104,7 @@ pub fn render_index_rss(
             .permalink(false)
             .build();
 
-        let assigns = minijinja::context! {
-            job => Value::from(Serde(job)),
-        };
-
-        let context = minijinja::context! {
-            assigns => assigns,
-        };
-
-        let content = template_handle.render_template(context, "partials/job_details.html")?;
+        let content = job_details::job_details(job).into_string();
 
         let item = rss::ItemBuilder::default()
             .title(job.position.clone())
@@ -106,15 +146,9 @@ pub fn render_index_rss(
     Ok(xml)
 }
 
-pub fn render_job_thumbnail(
-    template_handle: &su_template::Handle,
-    job: model::job::Job,
-) -> Result<Vec<u8>, ()> {
-    let context = minijinja::context! {job => Value::from(Serde(job))};
+pub fn render_job_thumbnail(job: model::job::Job) -> Result<Vec<u8>, ()> {
     println!("hi");
-    let svg = template_handle
-        .render_template(context, "components/job_thumbnail.svg")
-        .unwrap();
+    let svg = job_thumbnail::job_thumbnail(&job).into_string();
     println!("bye");
 
     let mut opt = usvg::Options {
@@ -129,4 +163,26 @@ pub fn render_job_thumbnail(
     resvg::render(&tree, tiny_skia::Transform::default(), &mut pixmap.as_mut());
 
     Ok(pixmap.encode_png().unwrap())
+}
+
+pub fn render_sitemap(jobs: &[model::job::Job]) -> String {
+    html! {
+        (PreEscaped(r#"<?xml version="1.0" encoding="UTF-8"?>"#))
+        urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" {
+            url {
+                loc { "https://www.remotehiro.com/" }
+                changefreq { "daily" }
+                priority { "1.0" }
+            }
+
+            @for job in jobs {
+                url {
+                    loc { "https://www.remotehiro.com/jobs/" (slug::slugify(&job.position)) "-" (job.id) }
+                    lastmod { (job.updated_at.format(SHORT_DATE_FORMAT).unwrap_or_default()) }
+                    priority { "0.8" }
+                }
+            }
+        }
+    }
+    .into_string()
 }
