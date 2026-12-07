@@ -1,8 +1,4 @@
-use html::{
-    components::sidebar::sidebar,
-    helpers::{format_salary, render_markdown},
-    layouts::base::BaseLayout,
-};
+use html::{components::sidebar::sidebar, helpers::format_salary, layouts::base::BaseLayout};
 use maud::{Markup, PreEscaped, Render, html};
 use model::job::{Job, ViewPage};
 use serde_json::{Map, Value, json};
@@ -33,10 +29,11 @@ fn job_posting(job: &Job) -> Value {
         "datePosted".to_owned(),
         json!(job.created_at.format(SHORT_DATE_FORMAT).unwrap_or_default()),
     );
-    job_posting.insert(
-        "description".to_owned(),
-        json!(render_markdown(&job.description)),
-    );
+
+    if let Some(description_html) = &job.description_html {
+        job_posting.insert("description".to_owned(), json!(description_html));
+    }
+
     job_posting.insert(
         "hiringOrganization".to_owned(),
         json!({

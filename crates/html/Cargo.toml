@@ -12,7 +12,6 @@ license.workspace = true
 model.workspace = true
 
 maud.workspace = true
-pulldown-cmark.workspace = true
 time.workspace = true
 
 tracing.workspace = true

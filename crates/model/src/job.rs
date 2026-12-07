@@ -96,7 +96,6 @@ pub struct LocationSalary {
 pub struct Job {
     pub id: i64,
     pub description: String,
-    #[serde(default)]
     pub description_html: Option<String>,
     pub apply_url: Option<String>,
     pub apply_email: Option<String>,
@@ -321,6 +320,7 @@ impl TryFrom<&rusqlite::Row<'_>> for Job {
         Ok(Job {
             id: row.get("job_id").inspect_err(|err| tracing::error!(column = "job_id", error = %err, "row.get failed"))?,
             description: row.get("description").inspect_err(|err| tracing::error!(column = "description", error = %err, "row.get failed"))?,
+            description_html: row.get("description_html").inspect_err(|err| tracing::error!(column = "description_html", error = %err, "row.get failed"))?,
             apply_url: row.get("apply_url").inspect_err(|err| tracing::error!(column = "apply_url", error = %err, "row.get failed"))?,
             apply_email: row.get("apply_email").inspect_err(|err| tracing::error!(column = "apply_email", error = %err, "row.get failed"))?,
             min_salary_eur: row.get("min_salary_eur").inspect_err(|err| tracing::error!(column = "min_salary_eur", error = %err, "row.get failed"))?,
@@ -356,7 +356,6 @@ impl TryFrom<&rusqlite::Row<'_>> for Job {
             offers_equity: row.get("offers_equity").inspect_err(|err| tracing::error!(column = "offers_equity", error = %err, "row.get failed"))?,
             delisted_at: row.get("delisted_at").inspect_err(|err| tracing::error!(column = "delisted_at", error = %err, "row.get failed"))?,
             relative_posted_at,
-            description_html: row.get("description_html").inspect_err(|err| tracing::error!(column = "description_html", error = %err, "row.get failed"))?,
         })
     }
 }
