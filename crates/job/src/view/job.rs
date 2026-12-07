@@ -32,11 +32,12 @@ pub(crate) fn entry(job: &Job) -> Markup {
             td class="job__salary" {
                 @if let Some(location_salary) = job.location_salaries.first() {
                     @if let Some(min_salary) = min_salary(location_salary) {
-                        (format_salary(&location_salary.currency_symbol, min_salary))
+                        (&location_salary.currency_symbol)
+                        (format_salary(min_salary))
                     }
 
                     @if let Some(max_salary) = max_salary(location_salary) {
-                        " - " (format_salary(&location_salary.currency_symbol, max_salary))
+                        " - " (format_salary(max_salary))
                     }
                 }
             }
@@ -167,11 +168,12 @@ pub(crate) fn entry(job: &Job) -> Markup {
                     span {
                         @if let Some(location_salary) = job.location_salaries.first() {
                             @if let Some(min_salary) = min_salary(location_salary) {
-                                (format_salary(&location_salary.currency_symbol, min_salary))
+                                (location_salary.currency_symbol)
+                                (format_salary(min_salary))
                             }
 
                             @if let Some(max_salary) = max_salary(location_salary) {
-                                " - " (format_salary(&location_salary.currency_symbol, max_salary))
+                                " - " (format_salary(max_salary))
                             }
                         }
                     }

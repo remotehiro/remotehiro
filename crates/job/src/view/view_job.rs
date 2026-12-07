@@ -155,8 +155,7 @@ impl Render for ViewJobPage<'_> {
             .location_salaries
             .first()
             .and_then(|location_salary| {
-                min_salary(location_salary)
-                    .map(|min_salary| format_salary(&location_salary.currency_symbol, min_salary))
+                min_salary(location_salary).map(|min_salary| format_salary(min_salary))
             })
             .unwrap_or_default();
 
@@ -183,17 +182,17 @@ impl Render for ViewJobPage<'_> {
                 link rel="stylesheet" href="/assets/css/pages/job_view/style.css";
             }
 
-            (PreEscaped("<!-- Primary Meta Tags -->"))
+            // Primary Meta Tags
             meta name="description" content={ (job.company_name) " is hiring a " (job.position) " (Starting " (min_salary_formatted) ")." };
 
-            (PreEscaped("<!-- Open Graph / Facebook -->"))
+            // Open Graph / Facebook
             meta property="og:type" content="website";
             meta property="og:url" content=(url);
             meta property="og:title" content={ (job.position) " (Starting " (min_salary_formatted) ") at " (job.company_name) };
             meta property="og:description" content={ (job.company_name) " is hiring a " (job.position) " (Starting " (min_salary_formatted) ")." };
             meta property="og:image" content={ (url) "/thumb.png" };
 
-            (PreEscaped("<!-- X (Twitter) -->"))
+            // X (Twitter)
             meta name="twitter:card" content="summary_large_image";
             meta name="twitter:url" content=(url);
             meta name="twitter:title" content={ (job.position) " (Starting " (min_salary_formatted) ") at " (job.company_name) };

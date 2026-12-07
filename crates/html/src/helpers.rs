@@ -8,20 +8,20 @@ pub fn comma_split(figure: i64) -> String {
 }
 
 #[must_use]
-pub fn format_salary(currency_symbol: &str, salary: i64) -> String {
+pub fn format_salary(salary: i64) -> String {
     match salary {
-        salary if salary < 1_000 => format!("{currency_symbol}{salary}"),
-        salary if salary < 1_000_000 => format!("{currency_symbol}{}K", salary.abs() / 1_000),
+        salary if salary < 1_000 => format!("{salary}"),
+        salary if salary < 1_000_000 => format!("{}K", salary.abs() / 1_000),
         salary if salary < 1_000_000_000 => {
-            format!("{currency_symbol}{}M", salary.abs() / 1_000_000)
+            format!("{}M", salary.abs() / 1_000_000)
         }
-        salary => comma_split_formatted(currency_symbol, salary),
+        salary => comma_split_formatted(salary),
     }
 }
 
-fn comma_split_formatted(currency_symbol: &str, salary: i64) -> String {
+fn comma_split_formatted(salary: i64) -> String {
     let digits = salary.to_string();
-    let mut comma_split = String::from(currency_symbol);
+    let mut comma_split = String::new();
 
     for (index0, digit) in digits.chars().enumerate() {
         if index0 > 0 && (digits.len() - index0).is_multiple_of(3) {
@@ -53,14 +53,7 @@ pub fn render_markdown(markdown_input: &str) -> String {
 
     let mut url_schemes = HashSet::new();
     url_schemes.insert("https");
-
-    ammonia::Builder::new()
-        .url_schemes(url_schemes)
-        .url_relative(ammonia::UrlRelative::Deny)
-        .link_rel(Some("noopener noreferrer nofollow"))
-        .strip_comments(true)
-        .clean(html_output.as_str())
-        .to_string()
+    html_output.to_string()
 }
 
 fn a11y_fg_color(color_hex: &str) -> Option<i64> {
