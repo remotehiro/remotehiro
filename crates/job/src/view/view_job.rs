@@ -154,9 +154,7 @@ impl Render for ViewJobPage<'_> {
         let min_salary_formatted = job
             .location_salaries
             .first()
-            .and_then(|location_salary| {
-                min_salary(location_salary).map(|min_salary| format_salary(min_salary))
-            })
+            .and_then(|location_salary| min_salary(location_salary).map(format_salary))
             .unwrap_or_default();
 
         let title = format!(

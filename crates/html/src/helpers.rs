@@ -53,7 +53,7 @@ pub fn render_markdown(markdown_input: &str) -> String {
 
     let mut url_schemes = HashSet::new();
     url_schemes.insert("https");
-    html_output.to_string()
+    html_output.clone()
 }
 
 fn a11y_fg_color(color_hex: &str) -> Option<i64> {

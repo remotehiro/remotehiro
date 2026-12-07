@@ -193,6 +193,12 @@
                 # shellcheck.enable = true;
                 statix.enable = true;
                 taplo.enable = true;
+
+                crate-licenses = {
+                  name = "Check crate licenses";
+                  entry = "cargo deny check licenses";
+                  files = "\\.(toml|lock)$";
+                };
               };
             };
 
