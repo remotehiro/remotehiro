@@ -12,7 +12,7 @@ opt-level = 3
 [workspace.package]
 edition = "2024"
 homepage = "https://www.remotehiro.com"
-include = ["**/*.rs", "Cargo.toml", "crates/**/*.sql", "templates/**/*.html"]
+include = ["**/*.rs", "Cargo.toml", "crates/**/*.sql"]
 repository = "https://github.com/tacohirosystems/remotehiro"
 rust-version = "1.99"
 version = "0.0.1-alpha"
@@ -30,6 +30,7 @@ employment = { path = "crates/employment" }
 company = { path = "crates/company" }
 libhtmx = { path = "crates/libhtmx" }
 database = { path = "crates/database" }
+html = { path = "crates/html" }
 warehouse = { path = "crates/warehouse" }
 
 # Database
@@ -60,16 +61,8 @@ url = { version = "2.5", features = ["serde"] }
 
 # Templating
 ammonia = { version = "4.0" }
-minijinja = { version = "3.0", default-features = false, features = [
-  "macros",
-  "multi_template",
-  "builtins",
-  "json",
-  "serde",
-] }
-minijinja-contrib = { version = "3.0", features = ["datetime"] }
 pulldown-cmark = { version = "0.13" }
-su_template = { git = "https://github.com/sekunho/pkg.git", branch = "main" }
+maud = { git = "https://github.com/lambda-fairy/maud", rev = "b95c8494760c3bb640d2a973c4f69d29671e11db" }
 
 # Serialization
 serde = { version = "1.0" }
@@ -89,7 +82,7 @@ rust_decimal = { version = "1.40", features = [] }
 tracing = { version = "0.1" }
 tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
 
-rss = { version = "2.1", features = [ "atom", "with-serde" ] }
+rss = { version = "2.1", features = ["atom", "with-serde"] }
 quick-xml = { version = "0.41" }
 
 [workspace.lints.clippy]
