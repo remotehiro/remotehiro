@@ -38,3 +38,4 @@ todo.md
 dump-*.sql
 
 .pre-commit*
+.cargo-features*

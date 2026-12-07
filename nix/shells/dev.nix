@@ -28,6 +28,8 @@
   packages = with pkgs; [
     cargo-audit
     cargo-watch
+    cargo-features-manager
+
     dive
 
     nodejs_24
