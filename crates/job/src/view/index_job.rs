@@ -1,7 +1,7 @@
 use std::mem::discriminant;
 
 use html::{
-    components::sidebar::sidebar, helpers::string_array_contains, layouts::base::BaseLayout,
+    components::sidebar::Sidebar, helpers::string_array_contains, layouts::base::BaseLayout,
 };
 use maud::{Markup, PreEscaped, Render, html};
 use model::job::{IndexFilters, IndexPage};
@@ -54,7 +54,9 @@ impl Render for IndexJobPage<'_> {
 
         let body = html! {
             main class="index-container" {
-                (sidebar(html! {
+                (Sidebar {
+                    build_info,
+                    caller: html! {
                     button id="toggle-filters" { "Filters" }
 
                     search {
@@ -232,7 +234,7 @@ impl Render for IndexJobPage<'_> {
                             }
                         }
                     }
-                }))
+                } })
 
                 section class="jobs-container" {
                     (job::table(html! {

@@ -1,4 +1,4 @@
-use html::{components::sidebar::sidebar, helpers::format_salary, layouts::base::BaseLayout};
+use html::{components::sidebar::Sidebar, helpers::format_salary, layouts::base::BaseLayout};
 use maud::{Markup, PreEscaped, Render, html};
 use model::job::{Job, ViewPage};
 use serde_json::{Map, Value, json};
@@ -199,7 +199,7 @@ impl Render for ViewJobPage<'_> {
 
         let body = html! {
             main class="page-container" {
-                (sidebar(html! {}))
+                (Sidebar { build_info, caller: html! {} })
 
                 section class="job-page-description" style="padding-top: 1rem;" {
                     article {
