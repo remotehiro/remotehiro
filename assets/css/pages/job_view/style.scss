@@ -16,7 +16,7 @@ textarea {
   width: 100%;
   padding: 1rem;
 
-  @media (min-width: 1024px) {
+  @media (min-width: $bp-lg) {
     width: 80%;
   }
 
