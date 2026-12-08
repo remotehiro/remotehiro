@@ -29,11 +29,7 @@ impl Render for IndexJobPage<'_> {
         let filters = self.filters;
 
         let head = html! {
-            @if let Some(commit_hash) = &build_info.commit_hash {
-                link rel="stylesheet" href={ "/assets/css/pages/job_index/style-" (commit_hash) ".css" };
-            } @else {
-                link rel="stylesheet" href="/assets/css/pages/job_index/style.css";
-            }
+            link rel="stylesheet" href=(html::static_asset!("css/pages/job_index/style.css"));
             link rel="canonical" href="https://www.remotehiro.com/";
             link rel="alternate" type="application/rss+xml" title="remotehiro jobs" href="/jobs.rss";
 

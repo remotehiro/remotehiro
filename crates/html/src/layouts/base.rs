@@ -19,7 +19,7 @@ impl Render for BaseLayout<'_> {
                     meta name="color-scheme" content="light dark";
                     title { (self.title) "| RemoteHiro" }
 
-                    link rel="stylesheet" href="/assets/css/vendors/normalize.min.css";
+                    link rel="stylesheet" href=(static_asset!("css/vendors/normalize.min.css"));
 
                     @if let Some(head) = &self.head {
                         (head)
@@ -30,7 +30,7 @@ impl Render for BaseLayout<'_> {
                     meta name="apple-mobile-web-app-title" content="RemoteHiro";
                     link rel="manifest" href="/assets/favicon/site.webmanifest";
 
-                    script defer src="/assets/script/app.js" {}
+                    script defer src=(static_asset!("script/app.js")) {}
                 }
 
                 body hx-ext="preload" {
