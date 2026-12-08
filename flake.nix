@@ -83,6 +83,17 @@
             ;
           };
 
+          asset-builder = tacopkgs.packages.${system}.asset-builder;
+
+          remotehiro-static = tacopkgs.lib.mkAssets {
+            inherit pkgs;
+            src = ./assets;
+          };
+
+          assetArgs = {
+            APP_ASSETS_DIST = "${remotehiro-static}";
+          };
+
           # Common arguments can be set here to avoid repeating them later
           commonArgs = {
             inherit src;
@@ -118,7 +129,7 @@
 
           cargoArtifacts = craneLib.buildDepsOnly commonArgs;
 
-          mkRemoteHiro = profile: craneLib.buildPackage (commonArgs // {
+          mkRemoteHiro = profile: craneLib.buildPackage (commonArgs // assetArgs // {
             inherit cargoArtifacts;
             doCheck = false;
             CARGO_PROFILE = profile;
@@ -147,13 +158,13 @@
             mkRemoteHiro = mkRemoteHiro "test";
 
             # TODO: Uncomment in refactor/error branch
-            remotehiro-clippy = craneLib.cargoClippy (commonArgs // {
+            remotehiro-clippy = craneLib.cargoClippy (commonArgs // assetArgs // {
               inherit cargoArtifacts;
               CARGO_PROFILE = "test";
               cargoClippyExtraArgs = "--all-targets -- --deny warnings";
             });
 
-            remotehiro-doc = craneLib.cargoDoc (commonArgs // {
+            remotehiro-doc = craneLib.cargoDoc (commonArgs // assetArgs // {
               inherit cargoArtifacts;
               CARGO_PROFILE = "test";
             });
@@ -219,11 +230,6 @@
               remotehiro-migrator = import ./nix/packages/remotehiro-migrator.nix {
                 inherit pkgs remotehiro-migrator-source;
               };
-
-              asset-builder = import ./nix/packages/asset-builder.nix {
-                inherit pkgs;
-                inherit version;
-              };
             in
             rec {
               default = remotehiro;
@@ -240,9 +246,7 @@
                 inherit remotehiro-static;
               };
 
-              remotehiro-static = import ./nix/packages/remotehiro-static.nix {
-                inherit self pkgs asset-builder version;
-              };
+              inherit remotehiro-static;
 
               some-sass-language-server = import ./nix/packages/some-sass-language-server.nix {
                 inherit pkgs;

@@ -303,11 +303,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795700435,
-        "narHash": "sha256-sagc+kFRdS4ErzrOYymUZZowU2F1HjEIbzs4iH/D9RA=",
+        "lastModified": 1796690395,
+        "narHash": "sha256-dtX8OQmKHIqnRBeQD+S01AW9/LEXepIrajMag3qr41I=",
         "ref": "refs/heads/main",
-        "rev": "9cfcc11b0f036625f7b2337f38bafb8a7cf0d019",
-        "revCount": 15,
+        "rev": "13222f533e9a7037d60ed1121ce03157f79eea01",
+        "revCount": 16,
         "type": "git",
         "url": "https://forgejo.quoll-owl.ts.net/tacohirosystems/tacopkgs"
       },

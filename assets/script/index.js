@@ -143,10 +143,10 @@ fieldsetCheckboxes.forEach(el => {
   el.indeterminate = uncheckedBoxes.length >= 1 && checkedBoxes.length >= 1
 });
 
-html.getTagsSearchInput().addEventListener("input", (e) => {
+html.getTagsSearchInput()?.addEventListener("input", (e) => {
   html.filterOptions(html.getTagsSearchInput().value?.toLowerCase(), ".tag[data-tag-name]", "tagName");
 });
 
-html.getCountriesSearchInput().addEventListener("input", (e) => {
+html.getCountriesSearchInput()?.addEventListener("input", (e) => {
   html.filterOptions(html.getCountriesSearchInput().value?.toLowerCase(), ".country[data-country-name]", "countryName");
 });

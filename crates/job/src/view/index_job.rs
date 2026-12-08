@@ -248,16 +248,11 @@ impl Render for IndexJobPage<'_> {
             }
         };
 
-        let script = html! {
-            script src="/assets/script/index.js" {}
-            script src="/assets/script/preload.js" {}
-        };
-
         BaseLayout {
             title: "Remote jobs for programming, quality assurance, design, and more",
-            head,
+            head: Some(head),
             body,
-            script,
+            script: None,
             build_info,
         }
         .render()

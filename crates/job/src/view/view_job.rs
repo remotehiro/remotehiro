@@ -245,9 +245,9 @@ impl Render for ViewJobPage<'_> {
 
         BaseLayout {
             title: &title,
-            head,
+            head: Some(head),
             body,
-            script: html! {},
+            script: None,
             build_info,
         }
         .render()
