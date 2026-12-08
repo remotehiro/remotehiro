@@ -1,10 +1,10 @@
-use maud::{DOCTYPE, Markup, PreEscaped, Render, html};
+use maud::{DOCTYPE, Markup, Render, html};
 
 pub struct BaseLayout<'a> {
     pub title: &'a str,
-    pub head: Markup,
+    pub head: Option<Markup>,
     pub body: Markup,
-    pub script: Markup,
+    pub script: Option<Markup>,
     pub build_info: &'a model::server::BuildInfo,
 }
 
@@ -19,30 +19,26 @@ impl Render for BaseLayout<'_> {
                     meta name="color-scheme" content="light dark";
                     title { (self.title) "| RemoteHiro" }
 
-                    link rel="stylesheet" href="/assets/css/vendors/normalize.min.css";
-                    (self.head)
+                    link rel="stylesheet" href=(static_asset!("css/vendors/normalize.min.css"));
+
+                    @if let Some(head) = &self.head {
+                        (head)
+                    }
 
                     link rel="icon" type="image/webp" href="/assets/favicon/favicon-96x96.webp" sizes="96x96";
                     link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.webp";
                     meta name="apple-mobile-web-app-title" content="RemoteHiro";
                     link rel="manifest" href="/assets/favicon/site.webmanifest";
 
-                    @if self.build_info.version != "dev" {
-                        script async src="/assets/script/script.js" {}
-                        script {
-                            (PreEscaped(r#"
-        window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
-        plausible.init({
-          endpoint: "/api/event"
-        })
-      "#))
-                        }
-                    }
+                    script defer src=(static_asset!("script/app.js")) {}
                 }
 
                 body hx-ext="preload" {
                     (self.body)
-                    (self.script)
+
+                    @if let Some(script) = &self.script {
+                        (script)
+                    }
                 }
             }
         }

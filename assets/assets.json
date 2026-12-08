@@ -1,0 +1,5 @@
+{
+  "entryPoints": ["css/pages/**/style.scss", "css/vendors/*.css", "script/app.js"],
+  "copy": ["images/**/*", "favicon/*"],
+  "outdir": "../public"
+}

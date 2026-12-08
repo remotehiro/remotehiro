@@ -1,4 +1,4 @@
-use html::{components::sidebar::sidebar, helpers::format_salary, layouts::base::BaseLayout};
+use html::{components::sidebar::Sidebar, helpers::format_salary, layouts::base::BaseLayout};
 use maud::{Markup, PreEscaped, Render, html};
 use model::job::{Job, ViewPage};
 use serde_json::{Map, Value, json};
@@ -171,11 +171,7 @@ impl Render for ViewJobPage<'_> {
         );
 
         let head = html! {
-            @if let Some(commit_hash) = &build_info.commit_hash {
-                link rel="stylesheet" href={ "/assets/css/pages/job_view/style-" (commit_hash) ".css" };
-            } @else {
-                link rel="stylesheet" href="/assets/css/pages/job_view/style.css";
-            }
+            link rel="stylesheet" href=(html::static_asset!("css/pages/job_view/style.css"));
 
             // Primary Meta Tags
             meta name="description" content={ (job.company_name) " is hiring a " (job.position) " (Starting " (min_salary_formatted) ")." };
@@ -203,7 +199,7 @@ impl Render for ViewJobPage<'_> {
 
         let body = html! {
             main class="page-container" {
-                (sidebar(html! {}))
+                (Sidebar { build_info, caller: html! {} })
 
                 section class="job-page-description" style="padding-top: 1rem;" {
                     article {
@@ -245,9 +241,9 @@ impl Render for ViewJobPage<'_> {
 
         BaseLayout {
             title: &title,
-            head,
+            head: Some(head),
             body,
-            script: html! {},
+            script: None,
             build_info,
         }
         .render()

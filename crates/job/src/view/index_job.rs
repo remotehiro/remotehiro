@@ -1,7 +1,7 @@
 use std::mem::discriminant;
 
 use html::{
-    components::sidebar::sidebar, helpers::string_array_contains, layouts::base::BaseLayout,
+    components::sidebar::Sidebar, helpers::string_array_contains, layouts::base::BaseLayout,
 };
 use maud::{Markup, PreEscaped, Render, html};
 use model::job::{IndexFilters, IndexPage};
@@ -29,11 +29,7 @@ impl Render for IndexJobPage<'_> {
         let filters = self.filters;
 
         let head = html! {
-            @if let Some(commit_hash) = &build_info.commit_hash {
-                link rel="stylesheet" href={ "/assets/css/pages/job_index/style-" (commit_hash) ".css" };
-            } @else {
-                link rel="stylesheet" href="/assets/css/pages/job_index/style.css";
-            }
+            link rel="stylesheet" href=(html::static_asset!("css/pages/job_index/style.css"));
             link rel="canonical" href="https://www.remotehiro.com/";
             link rel="alternate" type="application/rss+xml" title="remotehiro jobs" href="/jobs.rss";
 
@@ -58,7 +54,9 @@ impl Render for IndexJobPage<'_> {
 
         let body = html! {
             main class="index-container" {
-                (sidebar(html! {
+                (Sidebar {
+                    build_info,
+                    caller: html! {
                     button id="toggle-filters" { "Filters" }
 
                     search {
@@ -236,7 +234,7 @@ impl Render for IndexJobPage<'_> {
                             }
                         }
                     }
-                }))
+                } })
 
                 section class="jobs-container" {
                     (job::table(html! {
@@ -248,16 +246,11 @@ impl Render for IndexJobPage<'_> {
             }
         };
 
-        let script = html! {
-            script src="/assets/script/index.js" {}
-            script src="/assets/script/preload.js" {}
-        };
-
         BaseLayout {
             title: "Remote jobs for programming, quality assurance, design, and more",
-            head,
+            head: Some(head),
             body,
-            script,
+            script: None,
             build_info,
         }
         .render()

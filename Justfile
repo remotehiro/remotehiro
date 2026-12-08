@@ -47,8 +47,7 @@ bump-flake-misc-inputs:
   nix flake update git-hooks flake-parts advisory-db
 
 watch-assets:
-  rm -rf public
-  watchexec nix run .#asset-builder
+  cd assets && nix run ..#asset-builder -- --watch
 
 fmt:
   cargo fmt

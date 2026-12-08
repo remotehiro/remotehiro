@@ -712,6 +712,7 @@ version = "0.0.1-alpha"
 dependencies = [
  "maud",
  "model",
+ "su_assets",
  "time",
  "tracing",
 ]
@@ -1425,6 +1426,11 @@ name = "strsim"
 version = "0.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7da8b5736845d9f2fcb837ea5d9e2628564b3b043a70948a3f0b778838c5fb4f"
+
+[[package]]
+name = "su_assets"
+version = "0.1.0-alpha"
+source = "git+https://github.com/sekunho/pkg.git?branch=feat%2Fsu_assets#9a405c0b90b6adeb3ff4f5fd53fe505f6364d6f0"
 
 [[package]]
 name = "su_sqlite"

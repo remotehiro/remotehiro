@@ -287,7 +287,8 @@ pub async fn run<'k>() -> Result<(), ServerError<'k>> {
             "/assets",
             ServeDir::new(server_config.static_assets_path.as_path())
                 .precompressed_br()
-                .precompressed_gzip(),
+                .precompressed_gzip()
+                .precompressed_zstd(),
         );
 
     axum::serve(listener, app)
