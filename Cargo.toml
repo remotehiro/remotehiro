@@ -15,7 +15,7 @@ homepage = "https://www.remotehiro.com"
 include = ["**/*.rs", "Cargo.toml", "crates/**/*.sql"]
 repository = "https://github.com/tacohirosystems/remotehiro"
 rust-version = "1.100"
-version = "0.0.1-alpha"
+version = "0.0.2-alpha"
 license = "EUPL-1.2"
 
 [workspace.dependencies]
