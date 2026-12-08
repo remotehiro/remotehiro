@@ -16,5 +16,8 @@ time.workspace = true
 
 tracing.workspace = true
 
+[build-dependencies]
+su_assets.workspace = true
+
 [lints]
 workspace = true
